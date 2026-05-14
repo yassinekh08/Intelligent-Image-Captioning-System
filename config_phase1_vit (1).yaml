@@ -1,0 +1,52 @@
+project:
+  name: "PHOTOCL_binary_vit"
+  seed: 42
+  output_dir: "/content/outputs_phase1"
+
+data:
+  dataset_root: "/content/drive/MyDrive/PHOTOCL_extracted/dataset_original"
+  #structured: true
+  #classes_subdirs:
+  #   Photo /
+  #   Painting/
+  #   Schematics/
+  #   Sketch/
+  #   Text/
+  class_names: ["Photo","Painting", "Schematics", "Sketch", "Text"]
+  positive_class: "Photo" 
+  img_size: 224
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  num_workers: 2
+  batch_size: 32
+
+model:
+  library: "timm"
+  name: "vit_base_patch16_224"
+  pretrained: true
+  num_classes: 1          
+  drop_rate: 0.0
+  drop_path_rate: 0.1
+
+train:
+  epochs: 8
+  optimizer: "adamw"
+  lr: 0.0001
+  weight_decay: 0.05
+  grad_clip_norm: 1.0
+  mixed_precision: true   
+  label_smoothing: 0.0
+
+scheduler:
+  name: "cosine"
+  warmup_epochs: 1
+
+logging:
+  show_batch_examples: true
+  print_every: 50
+
+save:
+  save_best: true
+  metric: "acc | f1 | loss"
+  checkpoint_name: "best_vit_binary.pt"
